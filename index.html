@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Monteur vidéo</title>
+<meta name="claude:search" content="Un monteur vidéo en français qui tourne dans le navigateur. On importe une vidéo, on coupe les blancs, on ajoute sous-titres animés, zooms, couleurs, transitions, textes, musique, puis on exporte en MP4. Un onglet Quêtes reprend 36 scripts Instagram et leur plan de tournage : textes à l’écran, plans de coupe, contrôle et légende. Interface sombre avec un aperçu, une timeline couleur pellicule et des panneaux de réglages. Dans l'esprit de CapCut ou Captions.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#181716">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Monteur">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Archivo+Black&family=Bangers&family=Bebas+Neue&family=Inter:wght@700&family=JetBrains+Mono:wght@700&family=Montserrat:wght@800;900&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Poppins:wght@800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"mediabunny":"./lib/mediabunny.min.mjs"}}</script>
+</head>
+<body>
+<header>
+  <h1>Monteur vidéo</h1>
+  <button id="b-undo" class="ic" aria-label="Annuler" title="Annuler"><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -3)"/></svg></button>
+  <button id="b-redo" class="ic" aria-label="Rétablir" title="Rétablir"><svg viewBox="0 0 24 24"><path d="m15 7 5 5-5 5M20 12H10a6 6 0 0 0 0 12" transform="translate(0 -3)"/></svg></button>
+  <button id="b-auto" class="ghost">Montage auto</button>
+  <button id="b-export" class="main">Exporter</button>
+</header>
+<main>
+  <section id="stage" aria-label="Aperçu">
+    <canvas id="view" width="540" height="960" aria-label="Aperçu de la vidéo montée"></canvas>
+    <div id="intro"><span id="intro-t">Exemple de montage</span><button id="b-import" class="main">Importer ma vidéo</button></div>
+    <div id="busy" hidden role="status"><b id="busy-t"></b><div class="prog"><i id="busy-b"></i></div></div>
+  </section>
+  <section id="transport">
+    <button id="b-play" class="ic big" aria-label="Lire"><svg viewBox="0 0 24 24"><path id="play-i" d="M7 4v16l13-8z" class="f"/></svg></button>
+    <span id="clock">0:00,0</span><span id="gain"></span>
+    <button id="b-split" class="ghost sm">Scinder ici</button>
+    <button id="b-out" class="ic" aria-label="Réduire la timeline">−</button><button id="b-in" class="ic" aria-label="Agrandir la timeline">+</button>
+  </section>
+  <section id="tl" aria-label="Timeline"></section>
+  <nav id="tabs" role="tablist"></nav>
+  <section id="panel" role="tabpanel" tabindex="-1"></section>
+</main>
+<dialog id="dlg"><div id="dlg-in"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input id="f-video" type="file" accept="video/*,.mkv" multiple hidden>
+<input id="f-any" type="file" hidden>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
